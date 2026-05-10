@@ -187,12 +187,12 @@ class OFAModel(nn.Module):
         t_range = torch.arange(1, max_nodes + 1, device=device).unsqueeze(0)
         active_mask = (t_range <= graph_sizes.unsqueeze(1)).float()
 
-        for t in range(1, max_nodes):
-            num_active_graphs = int(active_mask[:, t].sum())
+        for t in range(1, max_nodes + 1):
+            num_active_graphs = int(active_mask[:, t - 1].sum())
             if num_active_graphs == 0:
                 continue
 
-            active_indices = torch.where(active_mask[:, t] == 1)[0]
+            active_indices = torch.where(active_mask[:, t - 1] == 1)[0]
             
             sub_adjs = adj_gt[active_indices, :t - 1, :t - 1]
             batched_adj = torch.block_diag(*sub_adjs)
